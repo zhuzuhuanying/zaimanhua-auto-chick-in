@@ -378,7 +378,7 @@ def print_draw_summary(results):
     if not results:
         print("  本轮没有获得任何奖品")
     else:
-        print(f"  本轮抽奖获得 {len(results)} 个奖品:")
+        print(f"  共抽奖 {len(results)} 次:")
         for i, prize in enumerate(results, 1):
             prize_name = prize.get("name") or "谢谢参与"
             prize_cate = prize.get("cate")

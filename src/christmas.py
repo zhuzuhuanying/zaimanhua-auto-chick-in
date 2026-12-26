@@ -331,7 +331,7 @@ def run_draw_lottery(token, draw_count):
         if not success or not prize:
             break
         results.append(prize)
-        name = prize.get("name") or "未知奖品"
+        name = prize.get("name") or "谢谢参与"
         cate = prize.get("cate")
         print(f"  [v] {name}")
         if cate and cate > 0:
@@ -349,10 +349,12 @@ def print_draw_summary(results):
     else:
         print(f"  共抽奖 {len(results)} 次:")
         for index, prize in enumerate(results, 1):
-            print(
-                f"    {index}. {prize.get('name') or '未知奖品'} "
-                f"(类别: {prize.get('cate', 0)}, ID: {prize.get('id')})"
-            )
+            name = prize.get("name") or "谢谢参与"
+            cate = prize.get("cate")
+            if cate and cate > 0:
+                print(f"    {index}. {name} (类别: {cate}, ID: {prize.get('id')})")
+            else:
+                print(f"    {index}. {name}")
     print("=" * 60)
 
 
